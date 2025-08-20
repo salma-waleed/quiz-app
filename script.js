@@ -3,8 +3,8 @@ const container = document.getElementById("container");
 let quizContainer = document.getElementById("quizContainer");
 let nextBtn;
 
-startBtn.addEventListener("click" , () => {
-    container.style.display = "block";
+startBtn.addEventListener("click", () => {
+    container.style.display = 'block'
     startBtn.style.display = 'none'
 });
 
@@ -82,15 +82,13 @@ const questions = [
 ];
 
 
+let currentQuestionIndex = 0;
+let score = 0;
 
+function startQuiz() {
 
-let currentQuestionIndex =0;
-let score =0;
-
-function startQuiz(){
-
-    quizContainer.innerHTML =`
-        <h2 class="ques">${currentQuestionIndex +1 } / ${questions.length} ${questions[currentQuestionIndex].que}</h2>
+    quizContainer.innerHTML = `
+        <h2 class="ques">${currentQuestionIndex + 1} / ${questions.length} ${questions[currentQuestionIndex].que}</h2>
         <div class="answers">
             <button class="ans">${questions[currentQuestionIndex].ans[0].txt}</button>
             <button class="ans">${questions[currentQuestionIndex].ans[1].txt}</button>
@@ -105,24 +103,24 @@ function startQuiz(){
     const answers = document.querySelectorAll(".ans")
     nextBtn.style.display = 'none'
 
-    answers.forEach((btn , index) => {
-        btn.addEventListener("click" , () => {
+    answers.forEach((btn, index) => {
+        btn.addEventListener("click", () => {
             let trueChoise = questions[currentQuestionIndex].ans.find(e => e.correct == true);
             let choise = questions[currentQuestionIndex].ans[index].correct;
 
-            
-            if(choise){
+
+            if (choise) {
                 score++;
-                btn.style.backgroundColor= 'green';
-            }else{
-                btn.style.backgroundColor= 'red';
+                btn.style.backgroundColor = 'green';
+            } else {
+                btn.style.backgroundColor = 'red';
                 answers.forEach(button => {
                     if (button.innerText === trueChoise.txt) {
                         button.style.backgroundColor = 'green';
                     }
                 });
             }
-            
+
             answers.forEach(btn => {
                 btn.disabled = true;
                 btn.classList.add("disabled");
@@ -132,31 +130,31 @@ function startQuiz(){
         });
     });
 
-    nextBtn.addEventListener("click" , handleNext);
+    nextBtn.addEventListener("click", handleNext);
 
 }
 
 
-function handleNext(){
-    currentQuestionIndex ++;
-    if(currentQuestionIndex < questions.length){
+function handleNext() {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < questions.length) {
         startQuiz()
-    }else{
+    } else {
         showResult();
     }
 };
 
-function showResult(){
+function showResult() {
     quizContainer.innerHTML = `
-        <h2 class="ques">Your Score Is ${score}</h2>
+        <h2 class="ques">Your Score Is ${score} / ${questions.length}</h2>
         <button class="next" id="restart">Try Again</button>
     `;
 
     const restartBtn = document.getElementById("restart");
     restartBtn.style.display = "block";
-    restartBtn.addEventListener("click" , () => {
-        currentQuestionIndex =0;
-        score =0;
+    restartBtn.addEventListener("click", () => {
+        currentQuestionIndex = 0;
+        score = 0;
 
         startQuiz();
     })

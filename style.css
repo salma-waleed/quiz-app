@@ -29,7 +29,7 @@ body{
     font-size: 40px;
     transition: 0.3s;
 
-    display: none;
+    /* display: none; */
 }
 
 .start button:hover{
@@ -44,7 +44,7 @@ body{
     border-radius: 10px;
     box-shadow: 0 0 10px rgb(46, 0, 13) , 
         0 0 15px white;
-    /* display: none; */
+    display: none;
 }
 
 .top{
